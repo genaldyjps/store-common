@@ -1,0 +1,3 @@
+com.eazystore.store_common.autoconfigure.ExceptionHandlingAutoConfiguration
+com.eazystore.store_common.autoconfigure.StoreCommonJacksonAutoConfiguration
+com.eazystore.store_common.autoconfigure.WebClientAutoConfiguration

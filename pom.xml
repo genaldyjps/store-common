@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>com.eazystore</groupId>
+		<artifactId>eazy-bom</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+		<relativePath>../eazy-bom/pom.xml</relativePath>
+	</parent>
+
+	<artifactId>store-common</artifactId>
+	<name>store-common</name>
+	<description>Shared library for EazyStore microservices — exceptions, configs, clients, and auto-configuration</description>
+
+	<dependencies>
+
+		<!-- Auto-configuration support: always present in Spring Boot applications -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-autoconfigure</artifactId>
+		</dependency>
+
+		<!-- Configuration-metadata generation (IDE completion for store.common.* props) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-configuration-processor</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!--
+			Optional: Servlet Web (Spring MVC).
+			Activates exception-handling and Jackson beans only when spring-boot-starter-web
+			is present in the consuming service.
+		-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!--
+			Optional: WebFlux / WebClient.
+			Activates WebClient config and HTTP-client beans only when webflux is
+			present in the consuming service.
+		-->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webflux</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Optional: Bean-validation API (MethodArgumentNotValidException handler) -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Optional: spring-tx (DataIntegrityViolationException used in CoreExceptionHandler) -->
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-tx</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Lombok — compile-time only, not forced on consumers -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- MapStruct — optional; consumers bring their own mapstruct if needed -->
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Testing -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+	</dependencies>
+
+	<build>
+		<plugins>
+			<!-- Annotation processors: Lombok must precede MapStruct (inherited from eazy-bom) -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+			</plugin>
+			<!--
+				Skip the repackage goal: store-common is a library, not an executable fat-jar.
+				Plain JAR produced by the default maven-jar-plugin is correct.
+			-->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
